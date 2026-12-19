@@ -4,13 +4,13 @@ The Federal Reserve's balance sheet grew tenfold in 14 years, from $0.9 trillion
 
 - **The pandemic added $2.9 trillion in three months**: total assets rose from $4.3 trillion on 11 March 2020 to $7.2 trillion on 10 June 2020.
 - **The Fed is adding Treasury securities, not mortgages.** Since December 2025 its Treasury holdings have risen from $4.2 trillion to $4.6 trillion, while its mortgage-backed securities kept running off, to $1.9 trillion from a peak of $2.7 trillion in 2022.
-- **Before 2008 the balance sheet was mostly currency.** In August 2008 Federal Reserve notes were about $0.8 trillion of the $0.9 trillion; today bank reserves ($2.9 trillion) are larger than the currency in circulation ($2.5 trillion).
+- **Before 2008 the balance sheet was mostly currency.** In August 2008 Federal Reserve notes were about $0.8 trillion of the $0.9 trillion; on 16 December 2026 bank reserves ($2.9 trillion) were larger than Federal Reserve notes ($2.5 trillion).
 
 ## Data
 
 - `data/balance-sheet.csv`: one row per week (Wednesday), from 18 December 2002, in millions of US dollars: total assets; securities held outright, split into Treasury securities, mortgage-backed securities and agency debt; repurchase agreements; loans; and on the other side Federal Reserve notes, bank reserve balances, reverse repurchase agreements and the Treasury's general account.
 
-Values are Wednesday levels as the Fed publishes them in the H.4.1 release, consolidated across the twelve Reserve Banks; the series codes are in `datapackage.json`. Mortgage-backed securities start in January 2009. The H.4.1 has many more lines (weekly averages, maturity breakdowns, each Reserve Bank); the full package is at the source link.
+Values are Wednesday levels as the Fed publishes them in the H.4.1 release, consolidated across the twelve Reserve Banks; the series codes are in `datapackage.json`. Mortgage-backed securities are zero before January 2009, when the Fed began buying them. The columns are the headline lines, not a full breakdown: central bank liquidity swaps (large in 2008 and 2020), unamortized premiums and other assets are left out, so the asset columns do not add up to total assets. The H.4.1 has many more lines (weekly averages, maturity breakdowns, each Reserve Bank); the full package is at the source link.
 
 ## Source and licence
 

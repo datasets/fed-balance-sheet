@@ -1,7 +1,7 @@
 {
   "name": "fed-balance-sheet",
   "title": "Federal Reserve Balance Sheet, Weekly since 2002",
-  "description": "The Federal Reserve's balance sheet grew tenfold from 2008 to 2022, from $0.9 trillion to a peak of $9 trillion, then shrank by more than a quarter to $6.5 trillion in December 2025; since then it has grown again, to $6.75 trillion. Total assets, the Treasury and mortgage-backed securities the Fed holds, loans, currency and bank reserves, every Wednesday since December 2002, from the Fed's weekly H.4.1 release. Updated weekly.",
+  "description": "The Federal Reserve's balance sheet grew tenfold from 2008 to 2022, from $0.9 trillion to a peak of $9 trillion, then shrank by more than a quarter to $6.5 trillion in December 2025; since then it has grown again, to $6.75 trillion on 16 December 2026. Total assets, the Treasury and mortgage-backed securities the Fed holds, loans, currency and bank reserves, every Wednesday since December 2002, from the Fed's weekly H.4.1 release. Updated weekly.",
   "licenses": [
     {
       "name": "US-PD",
@@ -60,7 +60,7 @@
           {
             "name": "mortgage_backed_securities",
             "type": "integer",
-            "description": "Agency mortgage-backed securities held outright (from 2009). Millions of US dollars, Wednesday level (H.4.1 series RESPPALGASMO_N.WW: Mortgage-backed securities)."
+            "description": "Agency mortgage-backed securities held outright (zero before January 2009). Millions of US dollars, Wednesday level (H.4.1 series RESPPALGASMO_N.WW: Mortgage-backed securities)."
           },
           {
             "name": "agency_debt",
@@ -75,7 +75,7 @@
           {
             "name": "loans",
             "type": "integer",
-            "description": "Loans, including the discount window and emergency lending facilities. Millions of US dollars, Wednesday level (H.4.1 series RESPPALD_N.WW: Loans)."
+            "description": "Loans, including the discount window and some emergency lending programmes (the 2020 corporate credit and Main Street facilities are held separately and not included). Millions of US dollars, Wednesday level (H.4.1 series RESPPALD_N.WW: Loans)."
           },
           {
             "name": "federal_reserve_notes",
