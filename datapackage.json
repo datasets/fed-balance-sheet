@@ -1,0 +1,197 @@
+{
+  "name": "fed-balance-sheet",
+  "title": "Federal Reserve Balance Sheet, Weekly since 2002",
+  "description": "The Federal Reserve's balance sheet grew tenfold from 2008 to 2022, from $0.9 trillion to a peak of $9 trillion, then shrank by more than a quarter to $6.5 trillion in December 2025; since then it has grown again, to $6.75 trillion. Total assets, the Treasury and mortgage-backed securities the Fed holds, loans, currency and bank reserves, every Wednesday since December 2002, from the Fed's weekly H.4.1 release. Updated weekly.",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.federalreserve.gov/disclaimer.htm",
+      "title": "Public domain: Federal Reserve Board data may be copied and distributed without permission; cite the Board as the source"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Board of Governors of the Federal Reserve System, H.4.1 Factors Affecting Reserve Balances, Data Download Program package (SDMX XML)",
+      "path": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip"
+    },
+    {
+      "title": "H.4.1 release",
+      "path": "https://www.federalreserve.gov/releases/h41/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "balance-sheet",
+      "path": "data/balance-sheet.csv",
+      "title": "Federal Reserve balance sheet, weekly, millions of US dollars",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Wednesday the level is for."
+          },
+          {
+            "name": "total_assets",
+            "type": "integer",
+            "description": "Total assets of the Federal Reserve Banks, consolidated. Millions of US dollars, Wednesday level (H.4.1 series RESPPMA_N.WW: Total assets (Less eliminations from consolidation))."
+          },
+          {
+            "name": "securities_held_outright",
+            "type": "integer",
+            "description": "Securities bought and held outright (Treasury, mortgage-backed and agency debt). Millions of US dollars, Wednesday level (H.4.1 series RESPPALG_N.WW: Securities held outright)."
+          },
+          {
+            "name": "treasury_securities",
+            "type": "integer",
+            "description": "US Treasury securities held outright. Millions of US dollars, Wednesday level (H.4.1 series RESPPALGUO_N.WW: U.S. Treasury securities)."
+          },
+          {
+            "name": "mortgage_backed_securities",
+            "type": "integer",
+            "description": "Agency mortgage-backed securities held outright (from 2009). Millions of US dollars, Wednesday level (H.4.1 series RESPPALGASMO_N.WW: Mortgage-backed securities)."
+          },
+          {
+            "name": "agency_debt",
+            "type": "integer",
+            "description": "Federal agency debt securities held outright. Millions of US dollars, Wednesday level (H.4.1 series RESPPALGAO_N.WW: Federal agency debt securities)."
+          },
+          {
+            "name": "repurchase_agreements",
+            "type": "integer",
+            "description": "Repurchase agreements (the Fed lending cash against securities). Millions of US dollars, Wednesday level (H.4.1 series RESPPALGTR_N.WW: Repurchase agreements)."
+          },
+          {
+            "name": "loans",
+            "type": "integer",
+            "description": "Loans, including the discount window and emergency lending facilities. Millions of US dollars, Wednesday level (H.4.1 series RESPPALD_N.WW: Loans)."
+          },
+          {
+            "name": "federal_reserve_notes",
+            "type": "integer",
+            "description": "Federal Reserve notes (paper currency) outstanding, net of the Reserve Banks' own holdings. Millions of US dollars, Wednesday level (H.4.1 series RESPPLLN_N.WW: Federal Reserve notes, net of F.R. Bank holdings)."
+          },
+          {
+            "name": "reserve_balances",
+            "type": "integer",
+            "description": "Reserve balances that banks hold at the Federal Reserve Banks. Millions of US dollars, Wednesday level (H.4.1 series RESH4R_N.WW: Reserve balances with Federal Reserve Banks)."
+          },
+          {
+            "name": "reverse_repurchase_agreements",
+            "type": "integer",
+            "description": "Reverse repurchase agreements (the Fed borrowing cash against securities). Millions of US dollars, Wednesday level (H.4.1 series RESPPLLR_N.WW: Reverse repurchase agreements)."
+          },
+          {
+            "name": "treasury_general_account",
+            "type": "integer",
+            "description": "The US Treasury's main account at the Fed. Millions of US dollars, Wednesday level (H.4.1 series RESPPLLDT_N.WW: U.S. Treasury, General Account)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "total-assets",
+      "title": "The Fed's balance sheet grew tenfold from 2008 to 2022, shrank by a quarter, and is growing again",
+      "description": "Federal Reserve total assets and its holdings of US Treasury and mortgage-backed securities, trillions of US dollars, every Wednesday since December 2002 (Federal Reserve H.4.1).",
+      "resources": [
+        "balance-sheet"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "fold": [
+              "total_assets",
+              "treasury_securities",
+              "mortgage_backed_securities"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.v) / 1000000",
+            "as": "t"
+          },
+          {
+            "calculate": "datum.k == 'total_assets' ? 'Total assets' : datum.k == 'treasury_securities' ? 'Treasury securities' : 'Mortgage-backed securities'",
+            "as": "Series"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 12
+            }
+          },
+          "y": {
+            "field": "t",
+            "type": "quantitative",
+            "axis": {
+              "title": "Trillions of US dollars",
+              "format": ".0f"
+            }
+          },
+          "color": {
+            "field": "Series",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Total assets",
+                "Treasury securities",
+                "Mortgage-backed securities"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d",
+                "#c2410c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "date",
+              "type": "temporal",
+              "format": "%-d %b %Y",
+              "title": "Week"
+            },
+            {
+              "field": "Series"
+            },
+            {
+              "field": "t",
+              "type": "quantitative",
+              "format": ".2f",
+              "title": "$ trillion"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
