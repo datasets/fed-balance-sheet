@@ -12,7 +12,7 @@
   "sources": [
     {
       "title": "Board of Governors of the Federal Reserve System, H.4.1 Factors Affecting Reserve Balances, Data Download Program package (SDMX XML)",
-      "path": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip"
+      "path": "https://www.federalreserve.gov/releases/h41/data/FRB_h41_xml.zip"
     },
     {
       "title": "H.4.1 release",

@@ -1,7 +1,7 @@
 """Build the Federal Reserve's weekly balance sheet from its H.4.1 release ("Factors Affecting Reserve Balances").
 
-Source: the Federal Reserve Board's Data Download Program, the full H.4.1 package as SDMX XML in a zip:
-https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip
+Source: the Federal Reserve Board's H.4.1 release page, the full package as SDMX XML in a zip:
+https://www.federalreserve.gov/releases/h41/data/FRB_h41_xml.zip
 The XML (about 130 MB) is parsed as a stream straight from the zip, keeping eleven headline series, each a
 Wednesday level in millions of US dollars.
 
@@ -15,7 +15,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-URL = "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip"
+URL = "https://www.federalreserve.gov/releases/h41/data/FRB_h41_xml.zip"
 UA = "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)"
 SERIES = {  # column: (H.4.1 series, description as published)
     "total_assets": ("RESPPMA_N.WW", "Total assets (Less eliminations from consolidation)"),

@@ -14,7 +14,7 @@ Values are Wednesday levels as the Fed publishes them in the H.4.1 release, cons
 
 ## Source and licence
 
-Board of Governors of the Federal Reserve System, [H.4.1 Factors Affecting Reserve Balances](https://www.federalreserve.gov/releases/h41/), from its [Data Download Program](https://www.federalreserve.gov/datadownload/) package. Federal Reserve Board data are in the public domain and may be copied and distributed without permission ([disclaimer](https://www.federalreserve.gov/disclaimer.htm)); please cite the Board of Governors of the Federal Reserve System as the source.
+Board of Governors of the Federal Reserve System, [H.4.1 Factors Affecting Reserve Balances](https://www.federalreserve.gov/releases/h41/), from the XML file on that page package. Federal Reserve Board data are in the public domain and may be copied and distributed without permission ([disclaimer](https://www.federalreserve.gov/disclaimer.htm)); please cite the Board of Governors of the Federal Reserve System as the source.
 
 ## Upkeep
 
